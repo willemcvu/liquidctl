@@ -807,6 +807,8 @@ class KrakenZ3(KrakenX3):
 
         def _is_2023_fw_version2():
             device_product_id = self.device.product_id
+            if device_product_id == 0x3014:
+                return True  # Kraken 2024 Plus uses fw2 transfer path
             if device_product_id == 0x300E:
                 self._get_fw_version()
                 return self._fw[0] == 2
